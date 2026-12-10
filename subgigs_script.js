@@ -23,7 +23,7 @@
     };
 
     const CONFIG = {
-        capacityPollMs: 500,
+        capacityPollMs: 1000,
         absentMs: 1500,
         maintenanceInterval: 10 * 60 * 1000,
 
@@ -38,7 +38,7 @@
 
         alertSettleMs: 1000,
         alertTickMs: 300,
-        alertFreshMs: 5000,
+        alertFreshMs: 15000,
         alertRecheckMs: 2000,
         alertCooldownMs: 5 * 60 * 1000
     };
@@ -898,7 +898,7 @@
         await syncReservations();
         capacityLoop();
 
-        setInterval(syncReservations, 2000);
+        setInterval(syncReservations, 6000);
         setInterval(maintenance, CONFIG.maintenanceInterval);
         setInterval(evaluateSession, 20000);
         setInterval(watchPage, 500);
