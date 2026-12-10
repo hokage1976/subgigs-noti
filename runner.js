@@ -229,13 +229,11 @@ async function launch() {
   context = await chromium.launchPersistentContext(PROFILE, {
     headless: true,
     executablePath: process.env.CHROME_PATH || undefined,
-    userAgent: UA,
     locale: 'en-US',
     viewport: { width: 1280, height: 900 },
     args: [
       '--no-sandbox',
       '--disable-dev-shm-usage',
-      '--disable-blink-features=AutomationControlled',
       '--autoplay-policy=no-user-gesture-required',
     ],
   });
